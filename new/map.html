@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#536776",
+                        "tertiary": "#593700",
+                        "surface-variant": "#e1e2e5",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#191c1e",
+                        "primary": "#004360",
+                        "on-primary-container": "#99d2f9",
+                        "outline-variant": "#c0c7ce",
+                        "tertiary-fixed-dim": "#f5bc72",
+                        "surface-tint": "#266486",
+                        "inverse-on-surface": "#f0f1f4",
+                        "surface-container-high": "#e7e8eb",
+                        "primary-fixed-dim": "#95cdf4",
+                        "primary-fixed": "#c7e7ff",
+                        "outline": "#71787e",
+                        "on-secondary-fixed": "#081e2a",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f2f3f7",
+                        "tertiary-container": "#764d0b",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#d0e5f7",
+                        "inverse-primary": "#95cdf4",
+                        "background": "#f8f9fc",
+                        "secondary": "#4d6170",
+                        "inverse-surface": "#2e3133",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#d0e5f7",
+                        "surface": "#f8f9fc",
+                        "surface-bright": "#f8f9fc",
+                        "on-primary-fixed-variant": "#004c6c",
+                        "on-surface": "#191c1e",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#643f00",
+                        "surface-container-highest": "#e1e2e5",
+                        "on-tertiary-fixed": "#2a1800",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#1a5b7d",
+                        "on-tertiary-container": "#fac176",
+                        "secondary-fixed-dim": "#b4c9da",
+                        "tertiary-fixed": "#ffddb6",
+                        "surface-container": "#edeef1",
+                        "on-primary-fixed": "#001e2e",
+                        "surface-dim": "#d9dadd",
+                        "on-surface-variant": "#41484d",
+                        "on-secondary-fixed-variant": "#354957"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Newsreader"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: "Public Sans", sans-serif
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Newsreader", serif
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface">
+    
+    
+    <!-- SideNavBar -->
+    <aside
+        class="fixed left-0 top-0 h-full w-64 z-50 bg-slate-50 dark:bg-slate-950 flex flex-col h-screen py-8 border-r-0">
+        <div class="px-8 mb-10">
+            <h1 class="font-serif text-lg font-bold text-blue-900 dark:text-blue-100 tracking-wide">Delhi
+                PS-CRM</h1>
+            <p class="text-xs text-slate-500 font-medium uppercase tracking-widest mt-1">Civic Grievance Portal
+            </p>
+        </div>
+        <nav class="flex-1 space-y-1">
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="dashboard.html">
+                <span class="material-symbols-outlined mr-4">dashboard</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Dashboard</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="complaints.html">
+                <span class="material-symbols-outlined mr-4">description</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Complaints</span>
+            </a>
+            <a class="flex items-center bg-white dark:bg-slate-900 text-blue-800 dark:text-blue-300 shadow-sm rounded-l-full ml-4 pl-4 !px-4 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="map.html">
+                <span class="material-symbols-outlined mr-4">map</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Map View</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="analytics.html">
+                <span class="material-symbols-outlined mr-4">insights</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Analytics</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="kanban.html">
+                <span class="material-symbols-outlined mr-4">view_kanban</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Kanban Board</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="officers.html">
+                <span class="material-symbols-outlined mr-4">account_balance</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Officers</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="setting.html">
+                <span class="material-symbols-outlined mr-4">settings</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Settings</span>
+            </a>
+        </nav>
+        <div class="px-6 mt-auto">
+            <button
+                class="w-full py-4 bg-primary text-on-primary rounded-lg font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:scale-105 transition-transform active:scale-95">
+                <span class="material-symbols-outlined">add</span>
+                Report New Issue
+            </button>
+        </div>
+    </aside>
+    <!-- TopNavBar -->
+    <header
+        class="fixed top-0 right-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl flex justify-between items-center px-10 py-3 w-full ml-64"
+        style="left: 16rem; width: calc(100% - 16rem);">
+        <div class="flex items-center gap-6">
+            <h2 class="font-serif italic text-2xl tracking-tight text-blue-700 dark:text-blue-400">Grievance
+                Distribution</h2>
+            <div class="h-6 w-[1px] bg-slate-200"></div>
+            <span class="text-on-surface-variant font-medium text-sm flex items-center gap-2">
+                <span class="material-symbols-outlined text-sm">location_on</span>
+                <span id="location-text"></span>National Capital Territory of Delhi</span>
+            </span>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative">
+                <input
+                    class="bg-surface-container-low border-none rounded-full px-6 py-2 text-sm w-64 focus:ring-2 focus:ring-primary/20 placeholder-slate-400"
+                    placeholder="Search locations or IDs..." type="text">
+                <span class="material-symbols-outlined absolute right-4 top-2 text-slate-400">search</span>
+            </div>
+            <div class="flex gap-4 text-slate-600">
+                <button
+                    class="material-symbols-outlined hover:text-primary transition-all active:scale-95">notifications</button>
+                <button
+                    class="material-symbols-outlined hover:text-primary transition-all active:scale-95">help_outline</button>
+            </div>
+            <img class="w-10 h-10 rounded-full border-2 border-white shadow-sm"
+                data-alt="professional headshot of a middle-aged administrative officer in a formal setting with soft office lighting"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqYW7INykSD_LaRm8A0KkyvyRC2QN_vVSySwYGAyv9Il0m5f7S_yNautYU5pN9zIPm3jZaYfroRNIw8314mQRwybRB8najE4leW8FaO5Mfwt9EQvYb_2eH2YDEVFeJMRtOg37XcQNGMbYzRXYtTNjD4vrdHshMtCaknzW5nZIF9-jGYlah7DQc6FSnl5hkjsI4PN0z3mLc08MPiwGL5p6vHpf2-oYL4k6YCDtPTOVfm_V7dTc3ID_W-8QM0Ra8XnIJ7YtMxr2To-oy">
+        </div>
+    </header>
+    <!-- Main Content Canvas (Map) -->
+    <main class="ml-64 pt-[68px] h-screen overflow-hidden relative">
+        <!-- Actual Map Container -->
+        <div id="map" class="absolute inset-0 z-0"></div>
+        <!-- Floating Filters Authority Header Overlay -->
+        <div class="absolute top-6 left-6 z-20 flex flex-col gap-4">
+            <div class="bg-white/90 backdrop-blur-md p-6 rounded-lg shadow-2xl max-w-xs border-l-4 border-primary">
+                <h3 class="text-2xl font-headline mb-2">Filters</h3>
+                <p class="text-xs text-on-surface-variant mb-6 uppercase tracking-widest font-bold">Refine
+                    Jurisdiction View</p>
+                <div class="space-y-4">
+                    <div>
+                        <label class="text-[10px] uppercase font-bold text-slate-400 mb-2 block">Urgency
+                            Level</label>
+                        <div class="flex flex-wrap gap-2">
+                            <button
+                                class="px-3 py-1 bg-error-container text-error text-xs rounded-full font-bold">Critical</button>
+                            <button
+                                class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-xs rounded-full font-bold">Standard</button>
+                            <button
+                                class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-xs rounded-full font-bold">Low</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-[10px] uppercase font-bold text-slate-400 mb-2 block">Issue
+                            Category</label>
+                        <select
+                            class="w-full bg-surface-container-lowest border-none border-b-2 border-outline-variant text-sm py-2 px-0 focus:ring-0 focus:border-primary">
+                            <option>All Categories</option>
+                            <option>Water &amp; Sewage</option>
+                            <option>Public Works</option>
+                            <option>Electricity</option>
+                            <option>Waste Management</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Detail Panel (Selected Pin) -->
+        <div class="absolute bottom-10 right-10 z-20 w-[400px]">
+            <div class="bg-surface-container-lowest rounded-xl shadow-2xl overflow-hidden border border-white/20">
+                <div class="relative h-48">
+                    <img class="w-full h-full object-cover"
+                        data-alt="urban street scene with visible water main break and localized flooding around a manhole cover in a residential area"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMyBT4ltFAscxPmlLpCGCFIHoT6Gq7TaH4r89LyocBHm7cucEF97P_AkYY2kwT7UZIW1p-zl6Lt6OeoDy-CEfqIkbGJxBXVTOftTj8hurVCPIqs512_GjoGaPMRltiKgsNjDtg01c1DE5n4YtjIR0v85yrzdaQs_-pWWKLdF83YMpDg3X3NH37ZHP5dsV_eOx83B4FUS-wB3rDI5OV19_KpDMKyvyq6UwHccmL5_yl0fXwWVzPwpNTpoW3NEDF-_hAqL5KN0TgI7Yo">
+                    <div
+                        class="absolute top-4 left-4 bg-primary text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                        Active Grievance</div>
+                </div>
+                <div class="p-8">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h4 class="text-2xl font-headline text-primary leading-tight">Water Leakage at
+                                Sector 15</h4>
+                            <p class="text-sm text-on-surface-variant mt-1 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm">history</span>
+                                Reported 2 hours ago
+                            </p>
+                        </div>
+                        <span class="text-xs font-bold text-error bg-error-container px-2 py-1 rounded">ID:
+                            #DL-9921</span>
+                    </div>
+                    <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+                        Major pipe burst reported near the community center. Significant water loss and potential
+                        flooding in basement areas of blocks C and D.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="bg-surface-container-low p-3 rounded">
+                            <span class="text-[10px] uppercase text-slate-400 font-bold block mb-1">Ward</span>
+                            <span class="text-sm font-bold">Rohini Zone 3</span>
+                        </div>
+                        <div class="bg-surface-container-low p-3 rounded">
+                            <span class="text-[10px] uppercase text-slate-400 font-bold block mb-1">Assigned
+                                To</span>
+                            <span class="text-sm font-bold">Eng. K. Sharma</span>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <button
+                            class="flex-1 py-3 bg-primary text-on-primary font-bold rounded-lg hover:shadow-lg transition-all">Dispatch
+                            Team</button>
+                        <button
+                            class="px-4 py-3 bg-surface-container-high text-primary rounded-lg hover:bg-surface-container-highest transition-colors">
+                            <span class="material-symbols-outlined align-middle">more_horiz</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Map Controls -->
+        <div class="absolute top-6 right-6 z-20 flex flex-col gap-2">
+            <button id="zoom-in"
+                class="w-12 h-12 bg-white/90 backdrop-blur rounded-lg shadow-xl flex items-center justify-center hover:bg-white transition-colors">
+                <span class="material-symbols-outlined">add</span>
+            </button>
+            <button id="zoom-out"
+                class="w-12 h-12 bg-white/90 backdrop-blur rounded-lg shadow-xl flex items-center justify-center hover:bg-white transition-colors">
+                <span class="material-symbols-outlined">remove</span>
+            </button>
+            <button id="locate-btn"
+                class="w-12 h-12 bg-white/90 backdrop-blur rounded-lg shadow-xl flex items-center justify-center hover:bg-white transition-colors mt-4">
+                <span class="material-symbols-outlined">my_location</span>
+            </button>
+            <button
+                class="w-12 h-12 bg-white/90 backdrop-blur rounded-lg shadow-xl flex items-center justify-center hover:bg-white transition-colors">
+                <span class="material-symbols-outlined">layers</span>
+            </button>
+        </div>
+    </main>
+
+    <script>
+        // Init Leaflet Map
+        const map = L.map('map', {
+            zoomControl: false
+        }).setView([28.6139, 77.2090], 11);
+
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+            subdomains: 'abcd',
+            maxZoom: 19
+        }).addTo(map);
+
+        // Map scale and zoom controls
+        document.getElementById('zoom-in').addEventListener('click', () => map.zoomIn());
+        document.getElementById('zoom-out').addEventListener('click', () => map.zoomOut());
+
+        // Custom specific icons recreating mockup styles
+        const customIcon = (htmlStr) => L.divIcon({ className: 'custom-icon', html: htmlStr, iconSize: [40, 40], iconAnchor: [20, 20] });
+
+        // Simulating the dynamic map pins from earlier but inside Leaflet now:
+        L.marker([28.6300, 77.2000], {
+            icon: customIcon(`
+            <div class="bg-primary text-white p-2 rounded-full shadow-2xl animate-pulse flex items-center justify-center w-full h-full relative">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+                <div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-white px-3 py-1 rounded shadow-md whitespace-nowrap text-xs font-bold border-b-2 border-primary text-black z-50">Sector 15</div>
+            </div>
+        `)
+        }).addTo(map);
+
+        L.marker([28.5800, 77.2200], {
+            icon: customIcon(`
+            <div class="bg-secondary-container text-primary p-2 rounded-full shadow-xl hover:scale-110 transition-transform w-full h-full flex items-center justify-center">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">construction</span>
+            </div>
+        `)
+        }).addTo(map);
+
+        L.marker([28.6500, 77.1500], {
+            icon: customIcon(`
+            <div class="bg-error-container text-error p-2 rounded-full shadow-xl hover:scale-110 transition-transform w-full h-full flex items-center justify-center">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">electric_bolt</span>
+            </div>
+        `)
+        }).addTo(map);
+
+        L.marker([28.5500, 77.1800], {
+            icon: customIcon(`
+            <div class="bg-tertiary-container text-on-tertiary-container p-2 rounded-full shadow-xl hover:scale-110 transition-transform w-full h-full flex items-center justify-center">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">delete_outline</span>
+            </div>
+        `)
+        }).addTo(map);
+
+        let userMarker = null;
+
+        document.getElementById('locate-btn').addEventListener('click', () => {
+            const icon = document.querySelector('#locate-btn .material-symbols-outlined');
+            const locationTextEl = document.getElementById('location-text');
+
+            if (navigator.geolocation) {
+                const originalText = icon.textContent;
+                icon.textContent = 'hourglass_empty';
+                if (locationTextEl) locationTextEl.textContent = 'Locating...';
+
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        icon.textContent = originalText;
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+
+                        // Instantly center map to the location and zoom closer
+                        map.setView([lat, lng], 16, { animate: true, duration: 1 });
+
+                        // Add marker for user location
+                        if (userMarker) {
+                            userMarker.setLatLng([lat, lng]);
+                        } else {
+                            userMarker = L.marker([lat, lng], {
+                                icon: customIcon(`
+                                <div class="bg-blue-600 text-white border-2 border-white p-1 rounded-full shadow-xl w-6 h-6 flex items-center justify-center relative">
+                                    <div class="absolute w-full h-full rounded-full animate-ping bg-blue-600/50"></div>
+                                </div>
+                            `)
+                            }).addTo(map);
+                        }
+
+                        // Use Nominatim API for reverse geocoding
+                        fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`)
+                            .then(res => res.json())
+                            .then(data => {
+                                const address = data.display_name || `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+                                if (locationTextEl) {
+                                    locationTextEl.textContent = address;
+                                }
+                            })
+                            .catch(err => {
+                                console.error(err);
+                                if (locationTextEl) {
+                                    locationTextEl.textContent = `Lat: ${lat.toFixed(4)}, Lng: ${lng.toFixed(4)}`;
+                                }
+                            });
+                    },
+                    (error) => {
+                        icon.textContent = originalText;
+                        if (locationTextEl) locationTextEl.textContent = 'Location unavailable';
+                        let msg = "Could not get location.";
+                        switch (error.code) {
+                            case error.PERMISSION_DENIED:
+                                msg = "Location access was denied by user.";
+                                break;
+                            case error.POSITION_UNAVAILABLE:
+                                msg = "Location information is unavailable.";
+                                break;
+                            case error.TIMEOUT:
+                                msg = "The request to get user location timed out.";
+                                break;
+                        }
+                        alert(msg);
+                    }
+                );
+            } else {
+                alert("Geolocation is not supported by your browser.");
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Delhi PS-CRM | Regional Intelligence Analytics</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,700;1,400;1,700&amp;family=Public+Sans:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <script
+        id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-background": "#191c1e", "secondary-container": "#d0e5f7", "inverse-surface": "#2e3133", background: "#f8f9fc", "surface-container-highest": "#e1e2e5", "surface-dim": "#d9dadd", "primary-fixed": "#c7e7ff", "on-surface": "#191c1e", "on-secondary-fixed": "#081e2a", "on-primary-fixed": "#001e2e", "tertiary-fixed": "#ffddb6", "error-container": "#ffdad6", "surface-container-lowest": "#ffffff", "on-surface-variant": "#41484d", primary: "#004360", "surface-container-high": "#e7e8eb", "on-tertiary-fixed-variant": "#643f00", "surface-variant": "#e1e2e5", "primary-container": "#1a5b7d", "secondary-fixed": "#d0e5f7", surface: "#f8f9fc", "on-primary": "#ffffff", "primary-fixed-dim": "#95cdf4", "surface-container": "#edeef1", "inverse-primary": "#95cdf4", tertiary: "#593700", "secondary-fixed-dim": "#b4c9da", "tertiary-fixed-dim": "#f5bc72", "surface-container-low": "#f2f3f7", "surface-tint": "#266486", secondary: "#4d6170", "on-error": "#ffffff", "surface-bright": "#f8f9fc", "on-tertiary": "#ffffff", "tertiary-container": "#764d0b", "on-error-container": "#93000a", error: "#ba1a1a", "inverse-on-surface": "#f0f1f4", "on-secondary-fixed-variant": "#354957", "outline-variant": "#c0c7ce", "on-primary-fixed-variant": "#004c6c", "on-primary-container": "#99d2f9", outline: "#71787e", "on-secondary-container": "#536776", "on-secondary": "#ffffff", "on-tertiary-container": "#fac176", "on-tertiary-fixed": "#2a1800" }, borderRadius: { DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem" }, fontFamily: { headline: ["Newsreader"], body: ["Public Sans"], label: ["Public Sans"], display: "Newsreader" } } } };</script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .authority-header-overlap {
+            margin-bottom: -24px;
+            position: relative;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-surface font-body text-on-surface selection:bg-secondary-container selection:text-on-secondary-container">
+    <!-- TopNavBar -->
+    <nav
+        class="flex justify-between items-center w-full px-10 h-20 fixed top-0 z-50 bg-slate-50/80 backdrop-blur-md dark:bg-slate-900/80 shadow-xl shadow-indigo-900/5 dark:shadow-none">
+        <div class="flex items-center gap-8">
+            <span class="font-headline italic text-2xl tracking-tight font-bold text-[#1A237E] dark:text-white">Delhi
+                PS-CRM</span>
+
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative hidden lg:block">
+                <span
+                    class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+                <input
+                    class="pl-10 pr-4 py-2 bg-surface-container-lowest border-none border-b-2 border-outline-variant focus:border-secondary focus:ring-0 text-sm transition-all duration-300 w-64"
+                    placeholder="Search directives..." type="text">
+            </div>
+            <div class="flex gap-4">
+                <span
+                    class="material-symbols-outlined cursor-pointer text-slate-600 hover:text-primary transition-colors">notifications</span>
+                <span
+                    class="material-symbols-outlined cursor-pointer text-slate-600 hover:text-primary transition-colors">help</span>
+                <span
+                    class="material-symbols-outlined cursor-pointer text-slate-600 hover:text-primary transition-colors">account_circle</span>
+            </div>
+        </div>
+    </nav>
+
+    
+    <!-- SideNavBar -->
+    <aside
+        class="fixed left-0 top-0 h-full w-64 z-50 bg-slate-50 dark:bg-slate-950 flex flex-col h-screen py-8 border-r-0">
+        <div class="px-8 mb-10">
+            <h1 class="font-serif text-lg font-bold text-blue-900 dark:text-blue-100 tracking-wide">Delhi
+                PS-CRM</h1>
+            <p class="text-xs text-slate-500 font-medium uppercase tracking-widest mt-1">Civic Grievance Portal
+            </p>
+        </div>
+        <nav class="flex-1 space-y-1">
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="dashboard.html">
+                <span class="material-symbols-outlined mr-4">dashboard</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Dashboard</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="complaints.html">
+                <span class="material-symbols-outlined mr-4">description</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Complaints</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="map.html">
+                <span class="material-symbols-outlined mr-4">map</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Map View</span>
+            </a>
+            <a class="flex items-center bg-white dark:bg-slate-900 text-blue-800 dark:text-blue-300 shadow-sm rounded-l-full ml-4 pl-4 !px-4 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="analytics.html">
+                <span class="material-symbols-outlined mr-4">insights</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Analytics</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="kanban.html">
+                <span class="material-symbols-outlined mr-4">view_kanban</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Kanban Board</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="officers.html">
+                <span class="material-symbols-outlined mr-4">account_balance</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Officers</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="setting.html">
+                <span class="material-symbols-outlined mr-4">settings</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Settings</span>
+            </a>
+        </nav>
+        <div class="px-6 mt-auto">
+            <button
+                class="w-full py-4 bg-primary text-on-primary rounded-lg font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:scale-105 transition-transform active:scale-95">
+                <span class="material-symbols-outlined">add</span>
+                Report New Issue
+            </button>
+        </div>
+    </aside>
+    <!-- Main Content -->
+    <main class="md:ml-72 pt-20 min-h-screen">
+        <div class="p-8 lg:p-12 space-y-12">
+            <!-- Authority Header Section -->
+            <header class="authority-header-overlap">
+                <div
+                    class="inline-block px-6 py-1 bg-primary-container text-on-primary-container text-xs font-bold tracking-widest mb-4 uppercase">
+                    Regional Intelligence</div>
+                <h1
+                    class="text-6xl md:text-7xl font-headline font-bold text-primary leading-tight tracking-tight max-w-4xl">
+                    Trend Analysis &amp; <br>
+                    <span class="italic font-normal">Incidence Velocity</span>
+                </h1>
+            </header>
+            <!-- Key Metrics Bento Grid -->
+            <section class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div
+                    class="md:col-span-1 p-8 bg-surface-container-lowest rounded-xl shadow-sm border-b-2 border-outline-variant">
+                    <p class="text-xs uppercase tracking-widest text-slate-500 font-bold mb-2">Total Reports
+                    </p>
+                    <h3 class="text-4xl font-headline font-bold text-primary">12,482</h3>
+                    <p class="text-secondary text-sm font-medium mt-2 flex items-center gap-1">
+                        <span class="material-symbols-outlined text-sm">trending_up</span> +4.2% YoY
+                    </p>
+                </div>
+                <div
+                    class="md:col-span-1 p-8 bg-surface-container-lowest rounded-xl shadow-sm border-b-2 border-outline-variant">
+                    <p class="text-xs uppercase tracking-widest text-slate-500 font-bold mb-2">Response
+                        Velocity</p>
+                    <h3 class="text-4xl font-headline font-bold text-primary">18.4m</h3>
+                    <p class="text-secondary text-sm font-medium mt-2 flex items-center gap-1">
+                        <span class="material-symbols-outlined text-sm">timer</span> -2.1m improve
+                    </p>
+                </div>
+                <div
+                    class="md:col-span-2 p-8 bg-primary text-white rounded-xl shadow-lg relative overflow-hidden group">
+                    <div class="relative z-10">
+                        <p class="text-xs uppercase tracking-widest text-primary-fixed-dim font-bold mb-2">
+                            System Health</p>
+                        <h3 class="text-4xl font-headline font-bold">Optimal Capacity</h3>
+                        <p class="text-white/70 text-sm mt-4 max-w-xs">All regional centers are operating
+                            within 85% of designated resource benchmarks.</p>
+                        <div class="w-full h-2 bg-white/20 rounded-full mt-6">
+                            <div class="h-full bg-primary-fixed-dim rounded-full" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute right-[-10%] bottom-[-20%] opacity-10 group-hover:scale-110 transition-transform duration-700">
+                        <span class="material-symbols-outlined text-[12rem]"
+                            style="font-variation-settings: 'FILL' 1;">security</span>
+                    </div>
+                </div>
+            </section>
+            <!-- Analytics Visuals -->
+            <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Incidence Velocity Chart Placeholder -->
+                <div class="lg:col-span-2 bg-surface-container-low p-1 rounded-xl">
+                    <div class="bg-surface-container-lowest p-8 rounded-lg h-full">
+                        <div class="flex justify-between items-center mb-8">
+                            <div>
+                                <h4 class="text-xl font-headline font-bold text-primary">Incidence Velocity
+                                </h4>
+                                <p class="text-sm text-slate-500">24-hour comparative monitoring</p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button
+                                    class="px-4 py-1.5 text-xs font-bold border-b-2 border-primary text-primary">Hourly</button>
+                                <button
+                                    class="px-4 py-1.5 text-xs font-bold text-slate-400 hover:text-slate-600">Weekly</button>
+                            </div>
+                        </div>
+                        <!-- Simulated Chart -->
+                        <div class="h-64 flex items-end justify-between gap-2 px-4 border-b border-outline-variant">
+                            <div
+                                class="w-full bg-secondary-fixed h-[40%] rounded-t-sm hover:bg-secondary-container transition-colors">
+                            </div>
+                            <div
+                                class="w-full bg-secondary-fixed h-[55%] rounded-t-sm hover:bg-secondary-container transition-colors">
+                            </div>
+                            <div
+                                class="w-full bg-secondary-fixed h-[45%] rounded-t-sm hover:bg-secondary-container transition-colors">
+                            </div>
+                            <div
+                                class="w-full bg-secondary-fixed h-[70%] rounded-t-sm hover:bg-secondary-container transition-colors">
+                            </div>
+                            <div class="w-full bg-primary h-[85%] rounded-t-sm"></div>
+                            <div
+                                class="w-full bg-secondary-fixed h-[60%] rounded-t-sm hover:bg-secondary-container transition-colors">
+                            </div>
+                            <div
+                                class="w-full bg-secondary-fixed h-[40%] rounded-t-sm hover:bg-secondary-container transition-colors">
+                            </div>
+                            <div
+                                class="w-full bg-secondary-fixed h-[30%] rounded-t-sm hover:bg-secondary-container transition-colors">
+                            </div>
+                            <div
+                                class="w-full bg-secondary-fixed h-[50%] rounded-t-sm hover:bg-secondary-container transition-colors">
+                            </div>
+                            <div
+                                class="w-full bg-secondary-fixed h-[65%] rounded-t-sm hover:bg-secondary-container transition-colors">
+                            </div>
+                            <div
+                                class="w-full bg-secondary-fixed h-[55%] rounded-t-sm hover:bg-secondary-container transition-colors">
+                            </div>
+                            <div
+                                class="w-full bg-secondary-fixed h-[45%] rounded-t-sm hover:bg-secondary-container transition-colors">
+                            </div>
+                        </div>
+                        <div
+                            class="flex justify-between mt-4 text-[10px] uppercase tracking-widest text-slate-400 font-bold">
+                            <span>00:00</span>
+                            <span>06:00</span>
+                            <span>12:00</span>
+                            <span>18:00</span>
+                            <span>23:59</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Urgency Distribution -->
+                <div class="lg:col-span-1 space-y-8">
+                    <div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border-b-2 border-outline-variant">
+                        <h4 class="text-xl font-headline font-bold text-primary mb-6">Urgency Distribution</h4>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="font-bold text-primary">Priority Alpha (Critical)</span>
+                                    <span class="text-slate-500">12%</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+                                    <div class="h-full bg-error w-[12%]"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="font-bold text-primary">Standard Operation</span>
+                                    <span class="text-slate-500">64%</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+                                    <div class="h-full bg-secondary w-[64%]"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="font-bold text-primary">Administrative/Review</span>
+                                    <span class="text-slate-500">24%</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+                                    <div class="h-full bg-outline-variant w-[24%]"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Departmental Focus -->
+                    <div class="bg-primary-container p-8 rounded-xl text-white">
+                        <h4 class="text-xl font-headline font-bold mb-4">Departmental Categorization</h4>
+                        <ul class="space-y-4">
+                            <li class="flex items-center justify-between py-2 border-b border-white/10">
+                                <span class="text-sm">Cyber Intelligence</span>
+                                <span class="font-bold font-headline">2,104</span>
+                            </li>
+                            <li class="flex items-center justify-between py-2 border-b border-white/10">
+                                <span class="text-sm">Public Safety</span>
+                                <span class="font-bold font-headline">5,491</span>
+                            </li>
+                            <li class="flex items-center justify-between py-2">
+                                <span class="text-sm">Logistics Support</span>
+                                <span class="font-bold font-headline">1,822</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            <!-- Asymmetric Regional Insights -->
+            <section class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                <div class="md:col-span-5 relative">
+                    <img alt="Satellite view of urban landscape"
+                        class="w-full h-[400px] object-cover rounded-xl grayscale hover:grayscale-0 transition-all duration-700"
+                        data-alt="abstract architectural overhead view of modern city planning with clean geometric lines and soft blue tones"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxvJ9BLkOQGWsrBQ-EQtKUfWKY7cjw0fcKVIFBxKfsMXUcQxuXiaAacwVEH4xLXl5k5pLqUkwCfLBZCQ-EyaEIKHdYoeTcenWNqyPrF6Wu5WSTGd3YF8drfVs8KdwikGx1EMVrCtUVoCqnsLUxhaNnkNwwyuEtipOoomhWkXF73nfddw5niV7_-OhEEe4zYgQ9niWdiSCsUiDRcnhrnMM8by6gHPCKY2nvZ6_Mm1-NSzPeC0iqoKXVnqSPoBS9lZxPzEHLNgmuuNrz">
+                    <div class="absolute bottom-6 left-6 right-6 p-6 bg-white/90 backdrop-blur-md rounded-lg shadow-xl">
+                        <h5 class="text-primary font-headline font-bold text-lg">Central Division Hotspot</h5>
+                        <p class="text-sm text-slate-600 mt-1 italic">Increased activity detected in Zone 4
+                            Sector B</p>
+                    </div>
+                </div>
+                <div class="md:col-span-7 pt-4">
+                    <h3 class="text-4xl font-headline font-bold text-primary mb-6">Strategic Intelligence
+                        Overview</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-4">
+                            <h6 class="text-secondary font-bold uppercase tracking-widest text-xs">Internal
+                                Security</h6>
+                            <p class="text-slate-600 leading-relaxed text-sm">
+                                The current analytical model suggests a stabilization of civilian inquiries across the
+                                Western corridor. Monitoring reveals a 15% decrease in redundancy reports following the
+                                recent infrastructure audit.
+                            </p>
+                        </div>
+                        <div class="space-y-4">
+                            <h6 class="text-secondary font-bold uppercase tracking-widest text-xs">Future
+                                Projections</h6>
+                            <p class="text-slate-600 leading-relaxed text-sm">
+                                Predictive modeling indicates a seasonal uptick in logistical requirements for the Q4
+                                period. Resource allocation protocols have been pre-emptively adjusted to accommodate
+                                these anticipated shifts.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Action List - No Dividers Rule applied -->
+                    <div class="mt-12 space-y-4">
+                        <div
+                            class="p-6 bg-surface-container-low rounded-xl flex items-center justify-between hover:bg-surface-container-high transition-colors cursor-pointer group">
+                            <div class="flex items-center gap-4">
+                                <span
+                                    class="material-symbols-outlined text-secondary group-hover:scale-110 transition-transform">article</span>
+                                <div>
+                                    <p class="font-bold text-primary">Download Q3 Operational Abstract</p>
+                                    <p class="text-xs text-slate-500">PDF • 12.4 MB • Updated 2h ago</p>
+                                </div>
+                            </div>
+                            <span class="material-symbols-outlined text-slate-400">chevron_right</span>
+                        </div>
+                        <div
+                            class="p-6 bg-surface-container-low rounded-xl flex items-center justify-between hover:bg-surface-container-high transition-colors cursor-pointer group">
+                            <div class="flex items-center gap-4">
+                                <span
+                                    class="material-symbols-outlined text-secondary group-hover:scale-110 transition-transform">map</span>
+                                <div>
+                                    <p class="font-bold text-primary">Interactive Incidence Map</p>
+                                    <p class="text-xs text-slate-500">Live Web Layer • Delhi Division</p>
+                                </div>
+                            </div>
+                            <span class="material-symbols-outlined text-slate-400">chevron_right</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- Footer -->
+        <footer class="p-12 mt-12 bg-surface-container-low border-t border-outline-variant/10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="text-center md:text-left">
+                    <span class="font-headline italic text-xl font-bold text-primary block mb-2">Delhi
+                        PS-CRM</span>
+                    <p class="text-xs text-slate-400 font-medium uppercase tracking-[0.2em]">Strategic
+                        Operations Division • Established 1948</p>
+                </div>
+                <div class="flex gap-12 text-xs font-bold text-slate-500 uppercase tracking-widest">
+                    <a class="hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+                    <a class="hover:text-primary transition-colors" href="#">System Status</a>
+                    <a class="hover:text-primary transition-colors" href="#">Archive</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+
+</html>

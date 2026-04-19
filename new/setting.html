@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Delhi PS-CRM | System Configuration</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;family=Public+Sans:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#536776",
+                        "tertiary": "#593700",
+                        "surface-variant": "#e1e2e5",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#191c1e",
+                        "primary": "#004360",
+                        "on-primary-container": "#99d2f9",
+                        "outline-variant": "#c0c7ce",
+                        "tertiary-fixed-dim": "#f5bc72",
+                        "surface-tint": "#266486",
+                        "inverse-on-surface": "#f0f1f4",
+                        "surface-container-high": "#e7e8eb",
+                        "primary-fixed-dim": "#95cdf4",
+                        "primary-fixed": "#c7e7ff",
+                        "outline": "#71787e",
+                        "on-secondary-fixed": "#081e2a",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f2f3f7",
+                        "tertiary-container": "#764d0b",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#d0e5f7",
+                        "inverse-primary": "#95cdf4",
+                        "background": "#f8f9fc",
+                        "secondary": "#4d6170",
+                        "inverse-surface": "#2e3133",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#d0e5f7",
+                        "surface": "#f8f9fc",
+                        "surface-bright": "#f8f9fc",
+                        "on-primary-fixed-variant": "#004c6c",
+                        "on-surface": "#191c1e",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#643f00",
+                        "surface-container-highest": "#e1e2e5",
+                        "on-tertiary-fixed": "#2a1800",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#1a5b7d",
+                        "on-tertiary-container": "#fac176",
+                        "secondary-fixed-dim": "#b4c9da",
+                        "tertiary-fixed": "#ffddb6",
+                        "surface-container": "#edeef1",
+                        "on-primary-fixed": "#001e2e",
+                        "surface-dim": "#d9dadd",
+                        "on-surface-variant": "#41484d",
+                        "on-secondary-fixed-variant": "#354957"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Newsreader", "serif"],
+                        "body": ["Public Sans", "sans-serif"],
+                        "label": ["Public Sans", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .authority-header-overlap {
+            margin-bottom: -24px;
+        }
+    </style>
+</head>
+
+<body class="bg-surface font-body text-on-surface antialiased">
+    
+    
+    <!-- SideNavBar -->
+    <aside
+        class="fixed left-0 top-0 h-full w-64 z-50 bg-slate-50 dark:bg-slate-950 flex flex-col h-screen py-8 border-r-0">
+        <div class="px-8 mb-10">
+            <h1 class="font-serif text-lg font-bold text-blue-900 dark:text-blue-100 tracking-wide">Delhi
+                PS-CRM</h1>
+            <p class="text-xs text-slate-500 font-medium uppercase tracking-widest mt-1">Civic Grievance Portal
+            </p>
+        </div>
+        <nav class="flex-1 space-y-1">
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="dashboard.html">
+                <span class="material-symbols-outlined mr-4">dashboard</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Dashboard</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="complaints.html">
+                <span class="material-symbols-outlined mr-4">description</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Complaints</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="map.html">
+                <span class="material-symbols-outlined mr-4">map</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Map View</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="analytics.html">
+                <span class="material-symbols-outlined mr-4">insights</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Analytics</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="kanban.html">
+                <span class="material-symbols-outlined mr-4">view_kanban</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Kanban Board</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="officers.html">
+                <span class="material-symbols-outlined mr-4">account_balance</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Officers</span>
+            </a>
+            <a class="flex items-center bg-white dark:bg-slate-900 text-blue-800 dark:text-blue-300 shadow-sm rounded-l-full ml-4 pl-4 !px-4 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="setting.html">
+                <span class="material-symbols-outlined mr-4">settings</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Settings</span>
+            </a>
+        </nav>
+        <div class="px-6 mt-auto">
+            <button
+                class="w-full py-4 bg-primary text-on-primary rounded-lg font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:scale-105 transition-transform active:scale-95">
+                <span class="material-symbols-outlined">add</span>
+                Report New Issue
+            </button>
+        </div>
+    </aside>
+    <!-- TopNavBar -->
+    <header
+        class="fixed top-0 sticky z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-xl shadow-slate-200/20 dark:shadow-none flex justify-between items-center px-10 py-3 w-full ml-64">
+        <div class="flex items-center gap-4">
+            <h2 class="font-headline italic text-2xl tracking-tight text-blue-700 dark:text-blue-400">Settings</h2>
+        </div>
+        <div class="flex items-center gap-6">
+            <div
+                class="relative flex items-center bg-surface-container-low rounded-full px-4 py-1.5 w-64 group focus-within:ring-2 ring-primary/20 transition-all">
+                <span class="material-symbols-outlined text-outline text-sm" data-icon="search">search</span>
+                <input
+                    class="bg-transparent border-none focus:ring-0 text-sm w-full font-body placeholder:text-outline-variant"
+                    placeholder="Search parameters..." type="text" />
+            </div>
+            <div class="flex items-center gap-4 text-slate-600 dark:text-slate-400">
+                <button
+                    class="hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300 active:scale-95">
+                    <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                </button>
+                <button
+                    class="hover:text-blue-700 dark:hover:text-blue-300 transition-all duration-300 active:scale-95">
+                    <span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+                </button>
+                <div
+                    class="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden border border-primary/5">
+                    <img alt="User Profile Avatar"
+                        data-alt="Portrait of a professional government official, clean-shaven, wearing a formal suit, neutral background, soft professional lighting"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaEu8BHH7qNmGJljyEwqDSg7BgKDf-_GDbwM5NeT-AlduVNO3H-owcA-lxsMtQN6H9ODKGHPCgaAY3gGV_eC6RJRFR5OehnQE_zqRyc7qwqwvrNIXMhXHRX0pMTU3-93X4VX1KWVHK9lKgsNL2SHPTM7Z6rHiW48dNGxXOckYBWzSb013OZ_POqki1DNO6lgwMUfEZd0hs3xk8oEl2ND-OVPFgRaISpYIkuEAcS70PwsJaVOL9uOsuE9mrewQymtQqXxy8-ZOWr1kQ" />
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content -->
+    <main class="ml-64 pt-6 px-12 pb-20">
+        <!-- Authority Header -->
+        <div class="relative pt-12 pb-16">
+            <div class="absolute top-0 left-0 w-24 h-24 bg-secondary-container/30 -z-10 rounded-full blur-2xl"></div>
+            <div class="bg-secondary-container h-4 w-40 authority-header-overlap opacity-40"></div>
+            <h1 class="font-headline text-5xl font-bold tracking-tight text-on-surface max-w-2xl leading-tight">
+                System Configuration &amp; Editorial Governance
+            </h1>
+            <p class="mt-6 text-on-secondary-container font-body text-lg max-w-xl leading-relaxed">
+                Refine the operational parameters of the Delhi PS-CRM. These settings dictate notification flows,
+                departmental routing, and global interface accessibility.
+            </p>
+        </div>
+        <!-- Settings Bento Grid -->
+        <div class="grid grid-cols-12 gap-8">
+            <!-- Notification Settings -->
+            <section class="col-span-12 lg:col-span-5 bg-surface-container-low rounded-xl p-1">
+                <div class="bg-surface-container-lowest rounded-lg p-8 shadow-sm h-full">
+                    <div class="flex items-center gap-3 mb-8">
+                        <span class="material-symbols-outlined text-primary p-2 bg-primary/5 rounded-lg"
+                            data-icon="notifications_active">notifications_active</span>
+                        <h3 class="font-headline text-2xl font-semibold">Notification Settings</h3>
+                    </div>
+                    <div class="space-y-8">
+                        <div class="flex items-center justify-between group">
+                            <div>
+                                <h4 class="font-semibold text-on-surface">SMS Alerts</h4>
+                                <p class="text-sm text-on-surface-variant">Urgent grievance escalations via mobile
+                                    network.</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input checked="" class="sr-only peer" type="checkbox" />
+                                <div
+                                    class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary">
+                                </div>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between group">
+                            <div>
+                                <h4 class="font-semibold text-on-surface">Email Digests</h4>
+                                <p class="text-sm text-on-surface-variant">Daily summary of department performance
+                                    metrics.</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input checked="" class="sr-only peer" type="checkbox" />
+                                <div
+                                    class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary">
+                                </div>
+                            </label>
+                        </div>
+                        <div class="flex items-center justify-between group">
+                            <div>
+                                <h4 class="font-semibold text-on-surface">Desktop Notifications</h4>
+                                <p class="text-sm text-on-surface-variant">Real-time browser popups for active complaint
+                                    chats.</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input class="sr-only peer" type="checkbox" />
+                                <div
+                                    class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary">
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="mt-12 pt-8 border-t border-surface-container-high">
+                        <button
+                            class="text-primary font-semibold text-sm flex items-center gap-2 hover:translate-x-1 transition-transform">
+                            Configure Advanced Routing <span class="material-symbols-outlined text-sm"
+                                data-icon="arrow_forward">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            <!-- Department Emails -->
+            <section class="col-span-12 lg:col-span-7 bg-surface-container-low rounded-xl p-1">
+                <div class="bg-surface-container-lowest rounded-lg p-8 shadow-sm h-full">
+                    <div class="flex items-center justify-between mb-8">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary p-2 bg-primary/5 rounded-lg"
+                                data-icon="alternate_email">alternate_email</span>
+                            <h3 class="font-headline text-2xl font-semibold">Department Emails</h3>
+                        </div>
+                        <button
+                            class="bg-surface-container-low text-primary px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary hover:text-white transition-all flex items-center gap-2">
+                            <span class="material-symbols-outlined text-sm" data-icon="add">add</span> Add Department
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-1.5">
+                            <label
+                                class="text-xs font-bold text-on-surface-variant uppercase tracking-widest ml-1">Public
+                                Works (PWD)</label>
+                            <input
+                                class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 focus:bg-primary-container/5 transition-all py-3 px-1 text-on-surface"
+                                type="email" value="pwd.grievance@delhi.gov.in" />
+                        </div>
+                        <div class="space-y-1.5">
+                            <label
+                                class="text-xs font-bold text-on-surface-variant uppercase tracking-widest ml-1">Sanitation
+                                &amp; Hygiene</label>
+                            <input
+                                class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 focus:bg-primary-container/5 transition-all py-3 px-1 text-on-surface"
+                                type="email" value="mcd.sanitation@delhi.gov.in" />
+                        </div>
+                        <div class="space-y-1.5">
+                            <label
+                                class="text-xs font-bold text-on-surface-variant uppercase tracking-widest ml-1">Traffic
+                                Police Admin</label>
+                            <input
+                                class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 focus:bg-primary-container/5 transition-all py-3 px-1 text-on-surface"
+                                type="email" value="tp.admin@delhipolice.nic.in" />
+                        </div>
+                        <div class="space-y-1.5">
+                            <label
+                                class="text-xs font-bold text-on-surface-variant uppercase tracking-widest ml-1">Water
+                                Supply (DJB)</label>
+                            <input
+                                class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 focus:bg-primary-container/5 transition-all py-3 px-1 text-on-surface"
+                                type="email" value="djb.zonal@delhi.gov.in" />
+                        </div>
+                        <div class="space-y-1.5">
+                            <label
+                                class="text-xs font-bold text-on-surface-variant uppercase tracking-widest ml-1">Health
+                                &amp; Medical</label>
+                            <input
+                                class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 focus:bg-primary-container/5 transition-all py-3 px-1 text-on-surface"
+                                type="email" value="health.sect@delhi.gov.in" />
+                        </div>
+                        <div class="space-y-1.5">
+                            <label
+                                class="text-xs font-bold text-on-surface-variant uppercase tracking-widest ml-1">Women
+                                &amp; Child Dept</label>
+                            <input
+                                class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 focus:bg-primary-container/5 transition-all py-3 px-1 text-on-surface"
+                                type="email" value="wcd.nodal@delhi.gov.in" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- System Preferences -->
+            <section class="col-span-12 bg-surface-container-low rounded-xl p-1">
+                <div class="bg-surface-container-lowest rounded-lg p-10 shadow-sm">
+                    <div class="flex items-center gap-3 mb-10">
+                        <span class="material-symbols-outlined text-primary p-2 bg-primary/5 rounded-lg"
+                            data-icon="tune">tune</span>
+                        <h3 class="font-headline text-2xl font-semibold">System Preferences</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                        <!-- Language -->
+                        <div class="flex flex-col">
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="material-symbols-outlined text-secondary"
+                                    data-icon="language">language</span>
+                                <h4 class="font-semibold text-on-surface">Platform Language</h4>
+                            </div>
+                            <div class="relative group">
+                                <select
+                                    class="w-full appearance-none bg-surface-container-low border-none rounded-lg px-4 py-3 font-medium text-on-surface cursor-pointer focus:ring-2 focus:ring-primary/20">
+                                    <option>English (India)</option>
+                                    <option>Hindi (हिन्दी)</option>
+                                    <option>Punjabi (ਪੰਜਾਬੀ)</option>
+                                    <option>Urdu (اردو)</option>
+                                </select>
+                                <span
+                                    class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-outline"
+                                    data-icon="expand_more">expand_more</span>
+                            </div>
+                            <p class="text-xs mt-3 text-on-surface-variant">Changes will apply to all administrative
+                                dashboards.</p>
+                        </div>
+                        <!-- Theme -->
+                        <div class="flex flex-col">
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="material-symbols-outlined text-secondary"
+                                    data-icon="palette">palette</span>
+                                <h4 class="font-semibold text-on-surface">Visual Theme</h4>
+                            </div>
+                            <div class="flex gap-4">
+                                <button
+                                    class="flex-1 border-2 border-primary rounded-xl p-3 flex flex-col items-center gap-2 bg-white">
+                                    <div class="w-full h-8 bg-slate-100 rounded"></div>
+                                    <span class="text-xs font-bold uppercase tracking-tighter">Editorial Light</span>
+                                </button>
+                                <button
+                                    class="flex-1 border-2 border-transparent bg-surface-container-low rounded-xl p-3 flex flex-col items-center gap-2 hover:border-outline-variant transition-all">
+                                    <div class="w-full h-8 bg-slate-900 rounded"></div>
+                                    <span class="text-xs font-bold uppercase tracking-tighter">Midnight Slate</span>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Biometric Access -->
+                        <div class="flex flex-col">
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="material-symbols-outlined text-secondary"
+                                    data-icon="fingerprint">fingerprint</span>
+                                <h4 class="font-semibold text-on-surface">Biometric Access</h4>
+                            </div>
+                            <div class="bg-surface-container-low rounded-lg p-4 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-primary"
+                                        data-icon="verified_user">verified_user</span>
+                                    <span class="text-sm font-medium">Require FaceID/TouchID</span>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input checked="" class="sr-only peer" type="checkbox" />
+                                    <div
+                                        class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary">
+                                    </div>
+                                </label>
+                            </div>
+                            <p class="text-xs mt-3 text-on-surface-variant italic">Enhanced security for administrative
+                                override actions.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- Footer Actions -->
+        <div class="mt-12 flex items-center justify-end gap-6">
+            <button
+                class="px-8 py-3 rounded-lg font-semibold text-on-surface hover:bg-surface-container-high transition-colors">
+                Discard Changes
+            </button>
+            <button
+                class="px-10 py-3 bg-primary text-white rounded-lg font-bold shadow-xl shadow-primary/30 hover:shadow-primary/40 transition-all active:scale-95">
+                Apply System Updates
+            </button>
+        </div>
+    </main>
+    <!-- Background Decorative Element -->
+    <div class="fixed bottom-0 right-0 w-1/3 h-1/3 -z-20 pointer-events-none opacity-50">
+        <div class="w-full h-full bg-gradient-to-tl from-secondary-container/20 to-transparent blur-[120px]"></div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Delhi PS-CRM Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,600;0,700;1,400&amp;family=Public+Sans:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#536776",
+                        "tertiary": "#593700",
+                        "surface-variant": "#e1e2e5",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#191c1e",
+                        "primary": "#004360",
+                        "on-primary-container": "#99d2f9",
+                        "outline-variant": "#c0c7ce",
+                        "tertiary-fixed-dim": "#f5bc72",
+                        "surface-tint": "#266486",
+                        "inverse-on-surface": "#f0f1f4",
+                        "surface-container-high": "#e7e8eb",
+                        "primary-fixed-dim": "#95cdf4",
+                        "primary-fixed": "#c7e7ff",
+                        "outline": "#71787e",
+                        "on-secondary-fixed": "#081e2a",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f2f3f7",
+                        "tertiary-container": "#764d0b",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#d0e5f7",
+                        "inverse-primary": "#95cdf4",
+                        "background": "#f8f9fc",
+                        "secondary": "#4d6170",
+                        "inverse-surface": "#2e3133",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#d0e5f7",
+                        "surface": "#f8f9fc",
+                        "surface-bright": "#f8f9fc",
+                        "on-primary-fixed-variant": "#004c6c",
+                        "on-surface": "#191c1e",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#643f00",
+                        "surface-container-highest": "#e1e2e5",
+                        "on-tertiary-fixed": "#2a1800",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#1a5b7d",
+                        "on-tertiary-container": "#fac176",
+                        "secondary-fixed-dim": "#b4c9da",
+                        "tertiary-fixed": "#ffddb6",
+                        "surface-container": "#edeef1",
+                        "on-primary-fixed": "#001e2e",
+                        "surface-dim": "#d9dadd",
+                        "on-surface-variant": "#41484d",
+                        "on-secondary-fixed-variant": "#354957"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Newsreader"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        .authority-header {
+            font-family: 'Newsreader', serif;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+    
+    
+    <!-- SideNavBar -->
+    <aside
+        class="fixed left-0 top-0 h-full w-64 z-50 bg-slate-50 dark:bg-slate-950 flex flex-col h-screen py-8 border-r-0">
+        <div class="px-8 mb-10">
+            <h1 class="font-serif text-lg font-bold text-blue-900 dark:text-blue-100 tracking-wide">Delhi
+                PS-CRM</h1>
+            <p class="text-xs text-slate-500 font-medium uppercase tracking-widest mt-1">Civic Grievance Portal
+            </p>
+        </div>
+        <nav class="flex-1 space-y-1">
+            <a class="flex items-center bg-white dark:bg-slate-900 text-blue-800 dark:text-blue-300 shadow-sm rounded-l-full ml-4 pl-4 !px-4 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="dashboard.html">
+                <span class="material-symbols-outlined mr-4">dashboard</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Dashboard</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="complaints.html">
+                <span class="material-symbols-outlined mr-4">description</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Complaints</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="map.html">
+                <span class="material-symbols-outlined mr-4">map</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Map View</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="analytics.html">
+                <span class="material-symbols-outlined mr-4">insights</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Analytics</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="kanban.html">
+                <span class="material-symbols-outlined mr-4">view_kanban</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Kanban Board</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="officers.html">
+                <span class="material-symbols-outlined mr-4">account_balance</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Officers</span>
+            </a>
+            <a class="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-700 px-8 py-3 transition-colors duration-200 cursor-pointer active:translate-x-1"
+                href="setting.html">
+                <span class="material-symbols-outlined mr-4">settings</span>
+                <span class="font-sans text-sm font-medium tracking-wide">Settings</span>
+            </a>
+        </nav>
+        <div class="px-6 mt-auto">
+            <button
+                class="w-full py-4 bg-primary text-on-primary rounded-lg font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:scale-105 transition-transform active:scale-95">
+                <span class="material-symbols-outlined">add</span>
+                Report New Issue
+            </button>
+        </div>
+    </aside>
+    <!-- TopNavBar Component -->
+    <header
+        class="fixed top-0 right-0 left-64 z-40 flex justify-between items-center px-10 py-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-xl shadow-slate-200/20 dark:shadow-none">
+        <div class="flex items-center gap-4">
+            <div class="authority-header text-blue-700 font-serif italic text-2xl tracking-tight">Overview Dashboard
+            </div>
+        </div>
+        <div class="flex items-center gap-6">
+            <div class="relative">
+                <span
+                    class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined text-xl">search</span>
+                <input
+                    class="bg-slate-100 border-none rounded-full pl-10 pr-6 py-2 w-64 text-sm focus:ring-2 focus:ring-primary/20 transition-all"
+                    placeholder="Search incidents, IDs, or officers..." type="text" />
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="text-slate-600 hover:text-blue-700 transition-colors active:scale-95">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <button class="text-slate-600 hover:text-blue-700 transition-colors active:scale-95">
+                    <span class="material-symbols-outlined">help_outline</span>
+                </button>
+                <div class="w-[1px] h-6 bg-slate-200"></div>
+                <div class="flex items-center gap-3 cursor-pointer group">
+                    <div class="text-right">
+                        <div class="text-xs font-bold text-slate-900">Comm. Sharma</div>
+                        <div class="text-[10px] text-slate-500 uppercase tracking-tighter">Nodal Officer</div>
+                    </div>
+                    <img class="w-8 h-8 rounded-full border border-slate-200 group-hover:border-primary transition-colors"
+                        data-alt="Portrait of a professional Indian officer in formal attire with a neutral backdrop"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBnSxDj0KfDGXTnX7snr7Tkyd23hSCyOH3pNOq5QsTylJUo1cq4izX7-8n5MBS_BD7KcsdlqzxnLDh2pARE2ag0X4ezJ6EwyQgGxYTxsPYXaNADrxRdzjyI53-x6EK04nUNtmFr3JFBB_yoUpfJ3xyhkOFg00mzL-sqLr7XnL4aTHU_LGH2dmK_IZnG4KR27C32f5yuR9XoSbHexPocaWHRWxdzL0UPWcc_hcykcnCnQmiHrtwJ8dPBEJ7npqvevwOJ82AmPaYcMfe" />
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content Area -->
+    <main class="ml-64 pt-24 px-10 pb-12 min-h-screen bg-surface">
+        <!-- Dashboard Welcome Section (Editorial Header) -->
+        <div class="relative mb-12">
+            <div class="absolute -top-4 -left-4 w-24 h-24 bg-secondary-container/30 rounded-full blur-3xl"></div>
+            <h2 class="display-md text-5xl font-serif text-on-surface relative z-10 leading-tight">
+                State of the City <br />
+                <span class="text-primary italic">Real-time Grievance Analytics</span>
+            </h2>
+            <div class="mt-4 h-[1px] w-32 bg-primary"></div>
+        </div>
+        <!-- Stats Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-6 mb-10">
+            <!-- Total Complaints -->
+            <div
+                class="bg-surface-container-lowest p-6 rounded-lg border-b-2 border-primary shadow-sm group hover:shadow-md transition-shadow">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-slate-400 text-xs font-bold uppercase tracking-widest">Total</span>
+                    <span
+                        class="material-symbols-outlined text-primary opacity-30 group-hover:opacity-100 transition-opacity">analytics</span>
+                </div>
+                <div class="text-3xl font-serif text-slate-900">1,284</div>
+                <div class="text-xs text-green-600 font-medium mt-1">↑ 4.2% from last week</div>
+            </div>
+            <!-- Open -->
+            <div
+                class="bg-surface-container-lowest p-6 rounded-lg border-b-2 border-secondary shadow-sm group hover:shadow-md transition-shadow">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-slate-400 text-xs font-bold uppercase tracking-widest">Open</span>
+                    <span
+                        class="material-symbols-outlined text-secondary opacity-30 group-hover:opacity-100 transition-opacity">pending_actions</span>
+                </div>
+                <div class="text-3xl font-serif text-slate-900">342</div>
+                <div class="text-xs text-slate-500 font-medium mt-1">Pending verification</div>
+            </div>
+            <!-- Assigned -->
+            <div
+                class="bg-surface-container-lowest p-6 rounded-lg border-b-2 border-blue-400 shadow-sm group hover:shadow-md transition-shadow">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-slate-400 text-xs font-bold uppercase tracking-widest">Assigned</span>
+                    <span
+                        class="material-symbols-outlined text-blue-400 opacity-30 group-hover:opacity-100 transition-opacity">assignment_ind</span>
+                </div>
+                <div class="text-3xl font-serif text-slate-900">891</div>
+                <div class="text-xs text-slate-500 font-medium mt-1">With zonal officers</div>
+            </div>
+            <!-- Resolved -->
+            <div
+                class="bg-surface-container-lowest p-6 rounded-lg border-b-2 border-green-600 shadow-sm group hover:shadow-md transition-shadow">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-slate-400 text-xs font-bold uppercase tracking-widest">Resolved</span>
+                    <span
+                        class="material-symbols-outlined text-green-600 opacity-30 group-hover:opacity-100 transition-opacity">check_circle</span>
+                </div>
+                <div class="text-3xl font-serif text-slate-900">1,102</div>
+                <div class="text-xs text-green-600 font-medium mt-1">85% success rate</div>
+            </div>
+            <!-- Critical -->
+            <div
+                class="bg-error-container/20 p-6 rounded-lg border-b-2 border-error shadow-sm group hover:shadow-md transition-shadow">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-error text-xs font-bold uppercase tracking-widest">Critical</span>
+                    <span class="material-symbols-outlined text-error opacity-100"
+                        style="font-variation-settings: 'FILL' 1;">warning</span>
+                </div>
+                <div class="text-3xl font-serif text-error">14</div>
+                <div class="text-xs text-error font-bold mt-1 animate-pulse">Action required</div>
+            </div>
+        </div>
+        <!-- Split Layout: Table & Map -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Recent System Activity -->
+            <div class="lg:col-span-2 space-y-6">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-2xl text-on-surface">Recent System Activity</h3>
+                    <button
+                        class="text-sm font-semibold text-primary hover:underline underline-offset-4 flex items-center gap-1">
+                        View Full History <span class="material-symbols-outlined text-xs">arrow_forward</span>
+                    </button>
+                </div>
+                <div class="bg-surface-container-lowest rounded-lg overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-surface-container-low border-b border-outline-variant/20">
+                                <th
+                                    class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-on-secondary-container">
+                                    Complaint ID</th>
+                                <th
+                                    class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-on-secondary-container">
+                                    Subject</th>
+                                <th
+                                    class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-on-secondary-container">
+                                    Department</th>
+                                <th
+                                    class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-on-secondary-container">
+                                    Status</th>
+                                <th
+                                    class="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-on-secondary-container">
+                                    Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-surface-container-low">
+                            <!-- Row 1 -->
+                            <tr class="hover:bg-surface-container-low transition-colors group">
+                                <td class="px-6 py-5 font-mono text-sm text-primary">#ND-2024-8812</td>
+                                <td class="px-6 py-5">
+                                    <div class="text-sm font-semibold text-slate-800">Water Leakage in Block C</div>
+                                    <div class="text-[10px] text-slate-400">Reported 2h ago</div>
+                                </td>
+                                <td class="px-6 py-5 text-sm text-slate-600">DJB (Water)</td>
+                                <td class="px-6 py-5">
+                                    <span
+                                        class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tight bg-blue-100 text-blue-700">Assigned</span>
+                                </td>
+                                <td class="px-6 py-5">
+                                    <button class="p-2 hover:bg-white rounded-full transition-colors">
+                                        <span class="material-symbols-outlined text-lg text-slate-400">more_horiz</span>
+                                    </button>
+                                </td>
+                            </tr>
+                            <!-- Row 2 -->
+                            <tr class="hover:bg-surface-container-low transition-colors group">
+                                <td class="px-6 py-5 font-mono text-sm text-primary">#ND-2024-8809</td>
+                                <td class="px-6 py-5">
+                                    <div class="text-sm font-semibold text-slate-800">Broken Streetlight (Pillar 44)
+                                    </div>
+                                    <div class="text-[10px] text-slate-400">Reported 4h ago</div>
+                                </td>
+                                <td class="px-6 py-5 text-sm text-slate-600">MCD (Power)</td>
+                                <td class="px-6 py-5">
+                                    <span
+                                        class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tight bg-yellow-100 text-yellow-700">Open</span>
+                                </td>
+                                <td class="px-6 py-5">
+                                    <button class="p-2 hover:bg-white rounded-full transition-colors">
+                                        <span class="material-symbols-outlined text-lg text-slate-400">more_horiz</span>
+                                    </button>
+                                </td>
+                            </tr>
+                            <!-- Row 3 -->
+                            <tr class="hover:bg-surface-container-low transition-colors group">
+                                <td class="px-6 py-5 font-mono text-sm text-primary">#ND-2024-8798</td>
+                                <td class="px-6 py-5">
+                                    <div class="text-sm font-semibold text-slate-800">Sewage Overflow Sector 12</div>
+                                    <div class="text-[10px] text-slate-400">Reported 6h ago</div>
+                                </td>
+                                <td class="px-6 py-5 text-sm text-slate-600">PWD</td>
+                                <td class="px-6 py-5">
+                                    <span
+                                        class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tight bg-red-100 text-red-700">Critical</span>
+                                </td>
+                                <td class="px-6 py-5">
+                                    <button class="p-2 hover:bg-white rounded-full transition-colors">
+                                        <span class="material-symbols-outlined text-lg text-slate-400">more_horiz</span>
+                                    </button>
+                                </td>
+                            </tr>
+                            <!-- Row 4 -->
+                            <tr class="hover:bg-surface-container-low transition-colors group">
+                                <td class="px-6 py-5 font-mono text-sm text-primary">#ND-2024-8792</td>
+                                <td class="px-6 py-5">
+                                    <div class="text-sm font-semibold text-slate-800">Illegal Parking - Market Rd</div>
+                                    <div class="text-[10px] text-slate-400">Reported 12h ago</div>
+                                </td>
+                                <td class="px-6 py-5 text-sm text-slate-600">Delhi Police</td>
+                                <td class="px-6 py-5">
+                                    <span
+                                        class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tight bg-green-100 text-green-700">Resolved</span>
+                                </td>
+                                <td class="px-6 py-5">
+                                    <button class="p-2 hover:bg-white rounded-full transition-colors">
+                                        <span class="material-symbols-outlined text-lg text-slate-400">more_horiz</span>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- Geospatial Distribution -->
+            <div class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-2xl text-on-surface">Geospatial Distribution</h3>
+                    <span class="material-symbols-outlined text-secondary">explore</span>
+                </div>
+                <div class="bg-surface-container-lowest rounded-lg p-4 shadow-sm h-full flex flex-col">
+                    <div
+                        class="relative w-full aspect-square rounded-md overflow-hidden bg-slate-100 border border-slate-200 mb-6">
+                        <img class="w-full h-full object-cover"
+                            data-alt="High-contrast satellite map view of an urban metropolitan area with data heat map overlays in blue and red"
+                            data-location="Delhi"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-noWjtYEKVd4CJVJrBBL1-vxl_QnE9v0wF_aNsXQj8rfcXm0Q1bIE6qIpeRCCrkkQb3MUomaLEy3-GYhszjtnkjiWmzKTUpmqPKmOotcUYYyPlMIvWweN9i-fFUt6ZRfHU0hqBc1CSec6hsqnC33QriCDUfAtVk8HK-ZforDzClsjq3sy9ekNxoaNclCgMm6BNW3ZrpTZ_mkam5NfjJ1KcsXhgczq_5DOBnMcpECEL-lfaG1qGU5mEfmEG_sIrOKE1rc-sqFMvMHe" />
+                        <div class="absolute inset-0 bg-blue-900/10 pointer-events-none"></div>
+                        <div class="absolute top-4 right-4 flex flex-col gap-2">
+                            <button class="bg-white p-2 rounded shadow-md text-slate-600 active:scale-90"><span
+                                    class="material-symbols-outlined">add</span></button>
+                            <button class="bg-white p-2 rounded shadow-md text-slate-600 active:scale-90"><span
+                                    class="material-symbols-outlined">remove</span></button>
+                        </div>
+                    </div>
+                    <div class="space-y-4 px-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-widest">Hotspots</span>
+                            <span class="text-[10px] text-slate-400 italic">Last 24 Hours</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-2 h-2 rounded-full bg-error"></div>
+                                <div class="flex-1 text-sm font-medium">Connaught Place</div>
+                                <div class="text-sm font-bold">128</div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-2 h-2 rounded-full bg-primary"></div>
+                                <div class="flex-1 text-sm font-medium">Rohini Sector 8</div>
+                                <div class="text-sm font-bold">84</div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-2 h-2 rounded-full bg-secondary"></div>
+                                <div class="flex-1 text-sm font-medium">Dwarka Subcity</div>
+                                <div class="text-sm font-bold">56</div>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full mt-4 text-xs font-bold text-primary uppercase tracking-widest py-3 border-t border-slate-100 hover:bg-slate-50 transition-colors">
+                            Enter full interactive map
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer / Signature -->
+        <footer
+            class="mt-20 pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center text-slate-400 text-[10px] uppercase tracking-widest">
+            <div class="flex items-center gap-6 mb-4 md:mb-0">
+                <span>© 2024 Delhi State e-Governance</span>
+                <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+                <a class="hover:text-primary transition-colors" href="#">Audit Trail</a>
+            </div>
+            <div class="flex items-center gap-2 italic normal-case text-sm">
+                Last updated: <span class="font-bold text-slate-600">October 24, 2024 - 14:32 IST</span>
+            </div>
+        </footer>
+    </main>
+</body>
+
+</html>
